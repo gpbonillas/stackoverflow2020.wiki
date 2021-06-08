@@ -973,3 +973,11 @@ El código fuente y el dataset usado para el análisis presentado en este docume
 ## **Gráficas**
 
 Para ver las gráficas resultantes de los comandos respectivos en cada punto de la Wiki, por favor revisar los documentos [PDF](https://github.com/gpbonillas/stackoverflow2020/blob/main/docs/PRA2.pdf) o [HTML](https://github.com/gpbonillas/stackoverflow2020/blob/main/docs/PRA2.html) del proyecto.
+
+## Componentes del grupo
+
+| Contribuciones   | Firma  |
+|------------------|--------|
+| Investigación previa  | Luis Arnaldo Torres González, Gabriel Patricio Bonilla Sanchez |
+| Redacción de las respuestas  | Luis Arnaldo Torres González, Gabriel Patricio Bonilla Sanchez |
+| Desarrollo código  | Luis Arnaldo Torres González, Gabriel Patricio Bonilla Sanchez  |
