@@ -338,6 +338,248 @@ data_wo_na$PlatformWorkedWith = NULL
 data_wo_na$WebframeWorkedWith = NULL
 ```
 
+### Conversiones de la variable EdLevel
+La variable _**EdLevel**_ tiene valores como cadenas de texto muy extensas que dificultan su legibilidad, para lo cual vamos a realizar una reasignación de valores, con nomenclaturas más cortas, para lo cual procederemos de la siguiente manera:
+
+* “I never completed any formal education” -> “NEVER”
+* “Primary/elementary school” -> “PRIMARY”
+* “Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)” -> “SECONDARY”
+* “Some college/university study without earning a degree” -> “SOME_STUDY_WITHOUT_DEGREE”
+* “Associate degree (A.A., A.S., etc.)” -> “ASSOCIATE”
+* “Bachelor’s degree (B.A., B.S., B.Eng., etc.)” -> “BACHELOR”
+* “Master’s degree (M.A., M.S., M.Eng., MBA, etc.)” -> “MASTER”
+* “Professional degree (JD, MD, etc.)” -> “PROFESSIONAL”
+* “Other doctoral degree (Ph.D., Ed.D., etc.)” -> “OTHER_PHD”
+
+
+```R
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="I never completed any formal education"] <- 'NEVER'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Primary/elementary school"] <- 'PRIMARY'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)"] <- 'SECONDARY'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Some college/university study without earning a degree"] <- 'SOME_STUDY_WITHOUT_DEGREE'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Associate degree (A.A., A.S., etc.)"] <- 'ASSOCIATE'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Bachelor’s degree (B.A., B.S., B.Eng., etc.)"] <- 'BACHELOR'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Master’s degree (M.A., M.S., M.Eng., MBA, etc.)"] <- 'MASTER'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Professional degree (JD, MD, etc.)"] <- 'PROFESSIONAL'
+
+# Reasigamos el valor
+data_wo_na$EdLevel[data_wo_na$EdLevel=="Other doctoral degree (Ph.D., Ed.D., etc.)"] <- 'OTHER_PHD'
+
+table(as.factor(data_wo_na$EdLevel))
+
+plot(as.factor(data_wo_na$EdLevel))
+```
+
+### Conversiones de la variable Employment
+De la misma manera procedemos con la variable Employment, para lo cual vamos a realizar una reasignación de valores, con nomenclaturas más cortas, para lo cual procederemos de la siguiente manera:
+
+“Employed full-time” -> “FULL_TIME”
+“Employed part-time” -> “PART_TIME”
+“Independent contractor, freelancer, or self-employed” -> “FREELANCER”
+“Not employed, but looking for work” -> “NOT_EMPLOYED_LOOKING_FOR”
+“Not employed, and not looking for work” -> “NOT_EMPLOYED_NOT_LOOKING_FOR”
+“Student” -> “STUDENT”
+“Retired” -> “RETIRED”
+
+
+```R
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Employed full-time"] <- 'FULL_TIME'
+
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Employed part-time"] <- 'PART_TIME'
+
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Independent contractor, freelancer, or self-employed"] <- 'FREELANCER'
+
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Not employed, but looking for work"] <- 'NOT_EMPLOYED_LOOKING_FOR'
+
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Not employed, and not looking for work"] <- 'NOT_EMPLOYED_NOT_LOOKING_FOR'
+
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Student"] <- 'STUDENT'
+
+# Reasigamos el valor
+data_wo_na$Employment[data_wo_na$Employment=="Retired"] <- 'RETIRED'
+
+table(as.factor(data_wo_na$Employment))
+
+plot(as.factor(data_wo_na$Employment))
+```
+
+### Conversiones de la variable NEWOvertime 
+Para la variable NEWOvertime vamos a realizar una reasignación de valores, con valores más cortos, para lo cual procederemos de la siguiente manera:
+
+“Never” -> “NEVER”
+“Occasionally: 1-2 days per quarter but less than monthly” -> “OCCASIONALLY”
+“Often: 1-2 days per week or more” -> “OFTEN”
+“Rarely: 1-2 days per year or less” -> “RARELY”
+“Sometimes: 1-2 days per month but less than weekly” -> “SOMETIMES”
+
+```R
+# Reasigamos el valor
+data_wo_na$NEWOvertime[data_wo_na$NEWOvertime=="Never"] <- 'NEVER'
+
+# Reasigamos el valor
+data_wo_na$NEWOvertime[data_wo_na$NEWOvertime=="Occasionally: 1-2 days per quarter but less than monthly"] <- 'OCCASIONALLY'
+
+# Reasigamos el valor
+data_wo_na$NEWOvertime[data_wo_na$NEWOvertime=="Often: 1-2 days per week or more"] <- 'OFTEN'
+
+# Reasigamos el valor
+data_wo_na$NEWOvertime[data_wo_na$NEWOvertime=="Rarely: 1-2 days per year or less"] <- 'RARELY'
+
+# Reasigamos el valor
+data_wo_na$NEWOvertime[data_wo_na$NEWOvertime=="Sometimes: 1-2 days per month but less than weekly"] <- 'SOMETIMES'
+
+table(as.factor(data_wo_na$NEWOvertime))
+
+plot(as.factor(data_wo_na$NEWOvertime))
+```
+
+### Conversiones de la variable SOPartFreq 
+Para la variable SOPartFreq vamos a realizar una reasignación de valores, con valores más cortos, para lo cual procederemos de la siguiente manera:
+
+“Less than once per month or monthly” -> “LESS_ONCE_MONTH”
+“A few times per month or weekly” -> “FEW_TIMES_MONTH”
+“Multiple times per day” -> “MULTIPLE_TIMES_DAY”
+“I have never participated in Q&A on Stack Overflow” -> “NEVER”
+“A few times per week” -> “FEW_TIMES_WEEK”
+“Daily or almost daily” -> “DAILY”
+
+```R
+# Reasigamos el valor
+data_wo_na$SOPartFreq[data_wo_na$SOPartFreq=="Less than once per month or monthly"] <- 'LESS_ONCE_MONTH'
+
+# Reasigamos el valor
+data_wo_na$SOPartFreq[data_wo_na$SOPartFreq=="A few times per month or weekly"] <- 'FEW_TIMES_MONTH'
+
+# Reasigamos el valor
+data_wo_na$SOPartFreq[data_wo_na$SOPartFreq=="Multiple times per day"] <- 'MULTIPLE_TIMES_DAY'
+
+# Reasigamos el valor
+data_wo_na$SOPartFreq[data_wo_na$SOPartFreq=="I have never participated in Q&A on Stack Overflow"] <- 'NEVER'
+
+# Reasigamos el valor
+data_wo_na$SOPartFreq[data_wo_na$SOPartFreq=="A few times per week"] <- 'FEW_TIMES_WEEK'
+
+# Reasigamos el valor
+data_wo_na$SOPartFreq[data_wo_na$SOPartFreq=="Daily or almost daily"] <- 'DAILY'
+
+table(as.factor(data_wo_na$SOPartFreq))
+
+plot(as.factor(data_wo_na$SOPartFreq))
+```
+
+### Conversiones de la variable UndergradMajor 
+Para la variable UndergradMajor vamos a realizar una reasignación de valores, con valores más cortos, para lo cual procederemos de la siguiente manera:
+
+“Computer science, computer engineering, or software engineering” -> “COMPUTER_SCIENCE”
+“Web development or web design” -> “WEB_DEVELOPMENT”
+“Information systems, information technology, or system administration” -> “INFORMATION_SYSTEMS”
+“Mathematics or statistics” -> “MATHS_STATS”
+“Another engineering discipline (such as civil, electrical, mechanical, etc.)” -> “ANOTHER_ENGINEERING_DISCIPLINE”
+“A business discipline (such as accounting, finance, marketing, etc.)” -> “BUSINESS”
+“A health science (such as nursing, pharmacy, radiology, etc.)” -> “HEALTH”
+“A humanities discipline (such as literature, history, philosophy, etc.)” -> “HUMANITIES”
+“A natural science (such as biology, chemistry, physics, etc.)” -> “NATURAL_SCIENCE”
+“A social science (such as anthropology, psychology, political science, etc.)” -> “SOCIAL_SCIENCE”
+“Fine arts or performing arts (such as graphic design, music, studio art, etc.)” -> “FINE_ARTS”
+“I never declared a major” -> “NEVER_MAJOR”
+
+
+```R
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="Computer science, computer engineering, or software engineering"] <- 'COMPUTER_SCIENCE'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="Web development or web design"] <- 'WEB_DEVELOPMENT'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="Information systems, information technology, or system administration"] <- 'INFORMATION_SYSTEMS'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="Mathematics or statistics"] <- 'MATHS_STATS'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="Another engineering discipline (such as civil, electrical, mechanical, etc.)"] <- 'ANOTHER_ENGINEERING_DISCIPLINE'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="A business discipline (such as accounting, finance, marketing, etc.)"] <- 'BUSINESS'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="A health science (such as nursing, pharmacy, radiology, etc.)"] <- 'HEALTH'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="A humanities discipline (such as literature, history, philosophy, etc.)"] <- 'HUMANITIES'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="A natural science (such as biology, chemistry, physics, etc.)"] <- 'NATURAL_SCIENCE'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="A social science (such as anthropology, psychology, political science, etc.)"] <- 'SOCIAL_SCIENCE'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="Fine arts or performing arts (such as graphic design, music, studio art, etc.)"] <- 'FINE_ARTS'
+
+# Reasigamos el valor
+data_wo_na$UndergradMajor[data_wo_na$UndergradMajor=="I never declared a major"] <- 'NEVER_MAJOR'
+
+
+table(as.factor(data_wo_na$UndergradMajor))
+
+plot(as.factor(data_wo_na$UndergradMajor))
+```
+
+## **3.2 Identificación y tratamiento de valores extremos**
+
+### Para la variable Age
+
+
+```R
+
+```
+
+
+boxplot(as.numeric(data_wo_na$Age), main="Valores para Age", col="gray")
+
+atipicos_age <- boxplot.stats(as.numeric(data_wo_na$Age))
+
+head(sort(atipicos_age$out, decreasing = TRUE), n=10)
+
+tail(sort(atipicos_age$out, decreasing = TRUE), n=10)
+
+
+Al ordenar los valores y analizarlos encontramos que los valores máximos que podrían considerarse outliers son los mayores o iguales a 96 y los menores o iguales a 1.
+
+Por lo tanto, procedemos a borrar esas observaciones que los contienen
+
+```R
+
+```
+
+data_wo_na <- data_wo_na[data_wo_na$Age < 96, ]
+data_wo_na <- data_wo_na[data_wo_na$Age > 1, ]
+
+# volvemos a revisar los valores outliers
+boxplot(as.numeric(data_wo_na$Age), main="Valores para Age", col="gray")
 
 
 ```R
@@ -353,6 +595,13 @@ data_wo_na$WebframeWorkedWith = NULL
 ```R
 
 ```
+
+
+
+```R
+
+```
+
 
 
 
