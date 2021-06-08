@@ -968,3 +968,8 @@ Los resultados de nuestros modelos quizás no han sido tan buenos, pero nos ha p
 ## **7 Código**
 
 El código fuente y el dataset usado para el análisis presentado en este documento se encuentra disponible en el siguiente repositorio de GitHub: https://github.com/gpbonillas/stackoverflow2020
+
+
+## **Gráficas**
+
+Para ver las gráficas resultantes de los comandos respectivos en cada punto de la Wiki, por favor revisar los documentos [PDF](https://github.com/gpbonillas/stackoverflow2020/blob/main/docs/PRA2.pdf) o [HTML](https://github.com/gpbonillas/stackoverflow2020/blob/main/docs/PRA2.html) del proyecto.
